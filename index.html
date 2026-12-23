@@ -3,20 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="River 的技术分享档案，关于 AI Coding、Agent 与图像编码的演示和实践。">
-<title>River / 技术分享</title>
+<meta name="description" content="River 的个人创作档案，收录网页、演示文稿与技术实践。">
+<meta name="theme-color" content="#eceef1">
+<title>River / 个人创作</title>
+<link rel="preload" href="assets/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/catalog.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/hero.js" defer></script>
+<script src="assets/flow.js" defer></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="./"><span class="monogram">R.</span><span>River <small>技术分享</small></span></a><a class="github" href="https://github.com/babybandf/tech-sharing">GitHub ↗</a></header>
+<header class="site-header"><a class="brand" href="./"><span class="monogram">R.</span><span class="brand-name">River <small>个人创作</small></span></a><nav><a href="#archive">作品</a><a class="github" href="https://github.com/babybandf/tech-sharing">GitHub ↗</a></nav></header>
 <main>
-<section class="intro"><p class="eyebrow"><span></span> RIVER'S TALK ARCHIVE</p><h1>实践，<br>与<span>思考。</span></h1><p class="intro-copy">记录每一次技术分享。<br>从字节到像素，从工具到工程，再到思维方式的改变。</p><div class="intro-meta"><span>技术分享档案</span><span id="total">—</span></div></section>
-<section class="archive" aria-labelledby="archive-title">
-<div class="section-heading"><h2 id="archive-title">分享时间线 <span>Archive</span></h2><span id="result-count" aria-live="polite"></span></div>
-<div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索分享、关键词或日期" aria-label="搜索分享、关键词或日期"></label><div id="filters" class="filters" aria-label="分享分类"></div></div>
-<div id="timeline" class="timeline" aria-live="polite"><p class="empty">正在加载分享…</p></div>
+<section class="intro">
+<canvas id="flow" class="flow" aria-hidden="true"></canvas>
+<p class="eyebrow"><span></span> MADE BY RIVER</p>
+<div class="title"><h1>记录与<span>分享</span></h1></div>
+<p class="intro-copy">这里存放我做过的网页、演示，以及之后的一切。<br>想法流过，留下作品。</p>
+<div class="intro-actions"><a class="button" href="#archive">浏览作品 <span aria-hidden="true">↓</span></a><a id="latest" class="latest" hidden><b>最新</b><span></span><i aria-hidden="true">→</i></a></div>
+<dl class="intro-meta"><div><dt>作品数量</dt><dd id="stat-count">—</dd></div><div><dt>主题分类</dt><dd id="stat-topics">—</dd></div><div><dt>时间跨度</dt><dd id="stat-range">—</dd></div></dl>
+</section>
+<section id="archive" class="archive" aria-labelledby="archive-title">
+<div class="section-heading"><h2 id="archive-title">全部作品 <span>Works</span></h2><div class="view-tools"><span id="result-count" aria-live="polite"></span><div id="views" class="views" role="group" aria-label="显示方式"><button type="button" data-view="list" aria-label="列表显示" title="列表显示"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg></button><button type="button" data-view="grid" aria-label="宫格显示" title="宫格显示"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></button></div></div></div>
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input type="search" id="search" placeholder="搜索作品、关键词或日期" aria-label="搜索作品、关键词或日期"><kbd aria-hidden="true">/</kbd></label><div id="filters" class="filters" aria-label="作品分类"></div></div>
+<div id="timeline" class="timeline" aria-live="polite"><p class="empty">正在加载作品…</p></div>
 </section>
 </main>
 <footer><span>© 2026 River</span><a href="copyright.html">版权与素材声明</a><a href="https://github.com/babybandf/tech-sharing">源仓库 ↗</a></footer>

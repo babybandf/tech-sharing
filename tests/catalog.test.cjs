@@ -11,3 +11,8 @@ test('searches Chinese, case insensitive English, dates and tags', () => {
   assert.equal(filterShares(shares,'2026-12 Agent')[0].title, 'AI Coding');
   assert.equal(filterShares(shares,'unknown').length,0);
 });
+test('filters by category or type', () => {
+  const works = [{title:'A', date:'2026-01-01', type:'Slide', category:'AI Coding'}, {title:'B', date:'2026-01-02', type:'网页', category:'AI Coding'}];
+  assert.equal(filterShares(works,'','AI Coding').length,2);
+  assert.deepEqual(filterShares(works,'','网页').map(w => w.title),['B']);
+});

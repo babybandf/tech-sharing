@@ -2,6 +2,7 @@
   {
     "title": "AI Coding 再实践与再思考",
     "date": "2026-12-22",
+    "type": "Slide",
     "category": "AI Coding",
     "tags": [
       "Agent",
@@ -16,6 +17,7 @@
   {
     "title": "Agent AI · 实践与体会",
     "date": "2026-09-11",
+    "type": "Slide",
     "category": "AI Coding",
     "tags": [
       "Agent",
@@ -30,6 +32,7 @@
   {
     "title": "PNG Overview · 文件格式及压缩算法简介",
     "date": "2026-08-26",
+    "type": "Slide",
     "category": "图像编码",
     "tags": [
       "PNG",
