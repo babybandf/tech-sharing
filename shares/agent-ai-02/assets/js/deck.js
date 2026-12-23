@@ -140,19 +140,56 @@
   window.DECK = { next, prev, go, get cur() { return cur; }, get step() { return step; }, slides, SFX };
 
   /* ---------- video ---------- */
+  const vids = IS_PREVIEW ? [] : [...stage.querySelectorAll('.vwrap video')];
+  function preload(v) { if (!v || v.preload === 'auto') return; v.preload = 'auto'; if (v.paused) v.load(); }
+  // one download at a time: the next video starts once this one is fully buffered,
+  // or while it is not playing and the browser has stopped fetching it (Chrome never fully buffers a paused video)
+  vids.forEach((v, i) => {
+    const check = () => {
+      const full = v.buffered.length && v.buffered.end(v.buffered.length - 1) >= v.duration - .5;
+      const idle = v.paused && v.networkState === v.NETWORK_IDLE && v.readyState >= 4;
+      if (full || idle || v.error) preload(vids[i + 1]);
+    };
+    ['progress', 'suspend', 'pause', 'error'].forEach(e => v.addEventListener(e, check));
+  });
+  // loading hint; offers retry / skip after 8s of waiting or on error
+  vids.forEach((v) => {
+    const w = v.closest('.vwrap'), el = mk('div', '', w); el.className = 'vload';
+    el.innerHTML = '<div class="tx"></div><div class="bt"><button type="button">重试</button><button type="button">跳过</button></div>';
+    const tx = el.querySelector('.tx'), [retry, skip] = el.querySelectorAll('button');
+    let t1 = 0, t2 = 0;
+    const hide = () => { clearTimeout(t1); clearTimeout(t2); t1 = t2 = 0; el.classList.remove('on', 'slow', 'err'); };
+    const wait = () => {
+      if (t1 || !w.classList.contains('on')) return;
+      el.classList.remove('slow', 'err'); tx.textContent = '视频加载中';
+      t1 = setTimeout(() => el.classList.add('on'), 300);
+      t2 = setTimeout(() => { tx.textContent = '网络较慢，仍在加载'; el.classList.add('slow'); }, 8000);
+    };
+    const fail = () => { if (!w.classList.contains('on')) return; hide(); tx.textContent = '视频加载失败'; el.classList.add('on', 'err'); };
+    v.addEventListener('waiting', wait); v.addEventListener('playing', hide); v.addEventListener('error', fail);
+    retry.onclick = () => { const at = v.currentTime; retry.blur(); hide(); v.load(); v.currentTime = at; playVideo(v); };
+    skip.onclick = () => { skip.blur(); next(); };
+    v.loadingUI = { wait, hide };
+  });
+  function playVideo(v) {
+    if (v.readyState < 3) v.loadingUI.wait();
+    v.muted = false;
+    v.play().catch((e) => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => { }); } });
+  }
   function handleVideo(s) {
     const w = s.querySelector('.vwrap'); if (!w) return;
     const v = w.querySelector('video'), playAt = Number(w.dataset.play);
+    if (!IS_PREVIEW) preload(v);
     if (step === playAt) {
       w.classList.add('on'); document.body.classList.add('hide-chrome');
       const from = Number(w.dataset.from || 0), to = Number(w.dataset.to || 0);
-      if (!IS_PREVIEW) { v.currentTime = from; v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); }
+      if (!IS_PREVIEW) { if (v.error) v.load(); v.currentTime = from; playVideo(v); }
       const done = () => { if (cur === slides.indexOf(s) && step === playAt) next(); };
       v.onended = done;
       v.ontimeupdate = to ? () => { if (v.currentTime >= to) { v.pause(); done(); } } : null;
-    } else { w.classList.remove('on'); v.pause(); }
+    } else { w.classList.remove('on'); v.pause(); if (v.loadingUI) v.loadingUI.hide(); }
   }
-  function stopVideo(s) { const v = s.querySelector('video'); if (v) { v.pause(); } const w = s.querySelector('.vwrap'); if (w) w.classList.remove('on'); }
+  function stopVideo(s) { const v = s.querySelector('video'); if (v) { v.pause(); if (v.loadingUI) v.loadingUI.hide(); } const w = s.querySelector('.vwrap'); if (w) w.classList.remove('on'); }
 
   /* ---------- presenter sync ---------- */
   const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ai-coding-deck') : null;
