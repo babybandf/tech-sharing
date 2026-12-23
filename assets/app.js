@@ -13,6 +13,8 @@ function element(tag, className, text) {
 function link(label, href, className) {
   const node = element('a', className, label);
   node.href = href;
+  node.target = '_blank';
+  node.rel = 'noopener';
   return node;
 }
 function render() {
