@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Coding 再实践与再思考 · AI Coding 第二次分享 · River</title>
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/slides.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ============ 封面 ============ -->
+<section class="slide" id="s00" data-chrome="off" data-steps="1" data-title="封面 · 先导片 A" data-time="开场">
+  <canvas class="sig abs" width="1920" height="1080"></canvas>
+  <div class="bg02" aria-hidden="true">02</div>
+  <div class="cover">
+    <div class="kicker">AI Coding · 第二次分享 · Second Sharing</div>
+    <div class="ai">AI Coding</div>
+    <h1 class="ttl" id="talkTitle"><i class="z">再</i><i>实</i><i>践</i><i class="y">与</i><i class="z">再</i><i>思</i><i>考</i></h1>
+    <div class="rule"></div>
+    <div class="meta"><span class="mono">River　·　2026.12</span><span class="core">核心思想　范式转移 <em class="mono">Paradigm Shift</em></span></div>
+  </div>
+  <div class="playhint" data-hide="1"><b>▶</b>先导片 A · 我们都置身其中（可跳过）</div>
+  <div class="vwrap" data-play="1"><video src="先导片/A_我们都置身其中.mp4" preload="auto" playsinline></video></div>
+</section>
+
+<!-- ============ 序 · 01 ============ -->
+<section class="slide" id="s01" data-ch="1" data-no="01" data-steps="2" data-title="一个共同的困惑" data-time="2′">
+  <div class="kicker">序章｜Prologue · 一个困惑 · A Puzzle</div>
+  <div class="puzzle">
+    <div class="pz p1"><span class="lead">一会儿觉得它</span><b class="w1">聪明</b><span class="tail">得要死</span></div>
+    <div class="pz p2"><span class="lead">一会儿又觉得它</span><b class="w2">笨</b><span class="tail">得要死</span></div>
+    <div class="vs mono">⇄</div>
+  </div>
+  <div class="hands" data-s="1"><svg viewBox="0 0 64 64"><path d="M24 34V14a4 4 0 0 1 8 0v16M32 28V10a4 4 0 0 1 8 0v18M40 28V14a4 4 0 0 1 8 0v22c0 12-8 20-18 20h-2c-7 0-11-4-15-10l-6-10a4 4 0 0 1 7-4l4 6"/></svg>有没有同感的？</div>
+  <div class="park" data-s="2">这个困惑，先放在这里。</div>
+</section>
+
+<!-- ============ 序 · 02 ============ -->
+<section class="slide" id="s02" data-ch="1" data-no="02" data-steps="2" data-title="缘起" data-time="2′">
+  <canvas class="dots abs" width="1920" height="1080"></canvas>
+  <div class="origin">
+    <div class="kicker">缘起 · Why This Talk</div>
+    <p class="l1">AI Coding，我们已经用了快半年。</p>
+    <p class="l2" data-s="1">如何更好地使用它，我们交流的并不多。</p>
+    <p class="l3" data-s="2">今天不是一份教程，<br>是分享一些近期所见所思所想，<br><em>抛砖引玉</em>。</p>
+  </div>
+</section>
+
+<!-- ============ 一 · 03 范式与范式转移 ============ -->
+<section class="slide" id="s02b" data-ch="2" data-no="03" data-steps="4" data-cue2="insight" data-cue3="insight" data-title="什么是范式转移" data-time="1′30″">
+  <div class="chapcard"><div class="no">CHAPTER 1</div><div class="nm">范式转移<span class="sep">｜</span><span class="en">PARADIGM SHIFT</span></div><div class="sub">抽象层次的又一次跃升</div><div class="ln"></div></div>
+  <div class="kicker">03 · What Is a Paradigm Shift</div>
+  <h2 class="title sm">什么是范式转移</h2>
+  <div class="zone z1">
+    <div class="pdef"><span class="mono">范式 · PARADIGM</span><p>一个共同体理解问题、解决问题、评价结果的一套<em>共享框架</em></p><small class="mono">Thomas Kuhn · 《科学革命的结构》 · 1962</small></div>
+    <div class="two">
+      <div class="tw a"><span class="mono">在原有框架内改进</span>
+        <svg viewBox="0 0 200 120"><rect class="fr" x="20" y="12" width="160" height="96" rx="10"/><path class="ln1" d="M42 86 L80 62 L108 74 L152 40"/><path class="ln1" d="M138 38 H152 V52"/></svg>
+        <b>框架不变，做得更好</b></div>
+      <div class="tw b"><span class="mono">范式转移</span>
+        <svg viewBox="0 0 200 120"><rect class="fr dim" x="8" y="30" width="62" height="60" rx="8"/><path class="ln2" d="M82 60 H114 M106 52 L116 60 L106 68"/><circle class="fr hl" cx="152" cy="60" r="38"/></svg>
+        <b>框架本身变了</b></div>
+    </div>
+  </div>
+  <div class="zone z2">
+    <div class="ex"><div class="exh"><span class="from">地心说</span><i>→</i><span class="to">日心说</span></div><p>改变的是人们理解天体运动的方式，不只是把旧框架里的计算做得更准</p><small class="mono">科学史</small></div>
+    <div class="ex"><div class="exh"><span class="from">算盘</span><i>→</i><span class="to">电子计算机</span></div><p>不只是算得更快，还让原本难以完成的大规模计算成为可能</p><small class="mono">技术史 · 类比，不是严格意义的科学革命</small></div>
+  </div>
+  <div class="zone z3">
+    <div class="ai3"><div class="past"><span class="mono">过去</span><p>工具帮人更高效地<em>表达和实现</em>程序</p></div><i>→</i><div class="now"><span class="mono">现在</span><p>Agent 读工程、拆任务、改代码、跑测试、反复迭代</p></div></div>
+    <div class="chg3"><span>人与工具的分工</span><span>可委托的任务粒度</span><span>可行的工程边界</span></div>
+    <div class="tag3">AI Coding：可能具有范式意义的变化</div>
+  </div>
+  <div class="bridge2" data-s="4">这一次的变化，究竟有多大？<span>先回到我刚学编程的时候。</span></div>
+</section>
+
+<!-- ============ 一 · 03 ============ -->
+<section class="slide" id="s03" data-ch="2" data-no="04" data-steps="4" data-cue4="insight" data-title="越早知道，越受益" data-time="2′30″">
+  <div class="kicker">04 · The Earlier, the Better</div>
+  <h2 class="title">越早知道，越受益</h2>
+  <div class="shelf">
+    <div class="bk"><i>《编写安全的代码》</i><b>防御式编程</b><q>哪些情况绝不该发生？</q></div>
+    <div class="bk"><i>《代码大全》</i><b>高内聚 · 低耦合</b><q>哪些代码该放在一起？</q></div>
+    <div class="bk"><i>《深入理解计算机系统》</i><b>程序如何运行</b><q>程序到底怎样跑起来？</q></div>
+    <div class="bk"><i>《设计模式》</i><b>抽象 · 解耦</b><q>哪些部分可以分开变？</q></div>
+    <div class="bk"><i>《大教堂与集市》</i><b>中心化 · 分布式</b><q>集中构建，还是开放协作？</q></div>
+  </div>
+  <div class="flux" data-s="2"><span class="mono">语言与工具</span><b class="cyc"></b><span class="dim">一直在变</span></div>
+  <div class="reward" data-s="3">它们悄悄改变了我的<em class="rf">「奖励函数」</em><small>也就是：什么样的结果，会让我觉得“这次做对了”</small></div>
+  <div class="early" data-s="4">越早知道，收益越大。随后，反复实践，慢慢积累。</div>
+</section>
+
+<!-- ============ 一 · 04 ============ -->
+<section class="slide" id="s04" data-ch="2" data-no="05" data-steps="3" data-title="编程的本质" data-time="1′30″">
+  <div class="kicker">05 · The Nature of Programming</div>
+  <h2 class="title">编程的本质</h2>
+  <div class="essence">编程，是把人对<em>规则</em>、<em>过程</em>和<em>流程</em>的理解，变成程序。</div>
+  <div class="pipe4" data-s="1">
+    <div class="nd">现实问题</div><i></i><div class="nd mid">规则与流程</div><i></i><div class="nd mid">程序</div><i></i><div class="nd">机器执行</div>
+    <div class="who h">人来理解，人来编写</div><div class="who ai">AI 也能理解，也能编写</div>
+  </div>
+  <div class="ask4" data-s="2">如果 AI 也能理解规则和过程呢？</div>
+  <div class="up4" data-s="3"><span>那么，人的位置往上移</span><b>目标</b><b>约束</b><b>判断</b><b>验收</b></div>
+</section>
+
+<!-- ============ 一 · 05 ============ -->
+<section class="slide" id="s05" data-ch="2" data-no="06" data-steps="5" data-cue5="insight" data-title="抽象层次的跃升" data-time="1′30″">
+  <div class="kicker">06 · Climbing the Abstraction Ladder</div>
+  <h2 class="title">抽象层次的跃升</h2>
+  <div class="stairs">
+    <div class="st" style="--i:0"><svg class="ic" viewBox="0 0 80 52"><rect x="3" y="3" width="74" height="46" rx="3"/><path d="M3 14 14 3"/><g class="h"><rect x="20" y="12" width="3" height="7"/><rect x="28" y="24" width="3" height="7"/><rect x="36" y="12" width="3" height="7"/><rect x="44" y="34" width="3" height="7"/><rect x="52" y="24" width="3" height="7"/><rect x="60" y="12" width="3" height="7"/><rect x="68" y="34" width="3" height="7"/><rect x="20" y="34" width="3" height="7"/><rect x="36" y="34" width="3" height="7"/></g></svg><span class="era mono">1940s–50s · 面向机器</span><b>打孔卡与纸带</b><code>10110000 01100001</code></div>
+    <div class="st" style="--i:1" data-s="1"><svg class="ic" viewBox="0 0 80 52"><rect x="22" y="8" width="36" height="36" rx="3"/><rect x="31" y="17" width="18" height="18" rx="1"/><path d="M28 8V2M36 8V2M44 8V2M52 8V2M28 50v-6M36 50v-6M44 50v-6M52 50v-6M22 16h-8M22 26h-8M22 36h-8M58 16h8M58 26h8M58 36h8"/></svg><span class="era mono">1950s · 面向指令</span><b>汇编</b><code>MOV AL, 61h</code></div>
+    <div class="st" style="--i:2" data-s="2"><svg class="ic" viewBox="0 0 80 52"><path d="M26 6c-8 0-8 4-8 10s0 10-6 10c6 0 6 4 6 10s0 10 8 10M54 6c8 0 8 4 8 10s0 10 6 10c-6 0-6 4-6 10s0 10-8 10"/><path class="hl" d="M32 20h16M32 28h11M32 36h14"/></svg><span class="era mono">1970s · 面向过程</span><b>C 与高级语言</b><code>for (i = 0; i &lt; n; i++)</code></div>
+    <div class="st" style="--i:3" data-s="3"><svg class="ic" viewBox="0 0 80 52"><rect x="28" y="3" width="24" height="14" rx="2"/><rect x="8" y="34" width="22" height="14" rx="2"/><rect x="50" y="34" width="22" height="14" rx="2"/><path d="M40 17v8M19 34v-9h42v9"/></svg><span class="era mono">1980s–2000s · 面向对象</span><b>对象 · 脚本 · 框架</b><code>class Decoder { … }</code></div>
+    <div class="st top" style="--i:4" data-s="4"><svg class="ic" viewBox="0 0 80 52"><circle cx="40" cy="26" r="21"/><circle cx="40" cy="26" r="13"/><circle class="hl" cx="40" cy="26" r="5"/><path class="hl" d="M58 6 44 22M58 6h-6M58 6v6"/></svg><span class="era mono">2020s · 面向问题</span><b>目标 · 约束 · 验收</b><code class="nl">帮我把这个 Hang 修掉。</code></div>
+    <div class="climber"></div>
+  </div>
+  <div class="never" data-s="5">每一次跃升，程序员都没有消失，<br>而是<em>站得更高</em>。</div>
+</section>
+
+<!-- ============ 一 · 06 ============ -->
+<section class="slide" id="s06" data-ch="2" data-no="07" data-steps="2" data-cue1="insight" data-title="范式转移" data-time="1′30″">
+  <div class="kicker">07 · 范式转移 · Paradigm Shift</div>
+  <div class="unit">
+    <div class="u0">我交给 AI 的工作单位，<span class="vb"><span class="v1">从</span><span class="v2">变成</span></span></div>
+    <div class="morph"><span class="a1">一行代码</span><span class="a2">一个问题</span></div>
+  </div>
+  <div class="kuhn mono">“范式转移”借自 Thomas Kuhn《科学革命的结构》，1962</div>
+  <div class="humble" data-s="2">多年的编码经验依然宝贵。<br>只是我也提醒自己：越是熟练、越是屡试不爽的方法，越容易让人停在原来的层次。<br>这叫<span class="a">能力陷阱</span>。<small class="mono">Competency Trap · Levitt &amp; March, 1988</small></div>
+</section>
+
+<!-- ============ 一 · 07 ============ -->
+<section class="slide" id="s07" data-ch="2" data-no="08" data-steps="3" data-cue3="insight" data-title="放大，而非取代" data-time="1′30″">
+  <div class="kicker">08 · Amplify, Not Replace</div>
+  <h2 class="title">放大，而非取代</h2>
+  <div class="opamp">
+    <svg viewBox="0 0 1500 420">
+      <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#2E8C82"/><stop offset="1" stop-color="#69E2D4"/></linearGradient></defs>
+      <path class="sigin" d="M40 210 C70 175 100 175 130 210 S190 245 220 210 S280 175 310 210 S370 245 400 210"/>
+      <path class="sigin glitch" d="M40 210 C70 175 100 175 130 210 S190 245 220 210 L240 168 L252 236 L262 210 S280 175 310 210 S370 245 400 210"/>
+      <line class="wire" x1="400" y1="210" x2="560" y2="210"/>
+      <path class="tri" d="M560 80 L560 340 L800 210 Z"/>
+      <text class="tlab" x="625" y="222">AI</text>
+      <line class="wire" x1="800" y1="210" x2="900" y2="210"/>
+      <path class="sigout" d="M900 210 C940 70 980 70 1020 210 S1100 350 1140 210 S1220 70 1260 210 S1340 350 1380 210"/>
+      <path class="sigout glitch" d="M900 210 C940 70 980 70 1020 210 S1100 350 1140 210 L1180 40 L1210 390 L1235 210 S1240 120 1260 210 S1340 350 1380 210"/>
+    </svg>
+    <div class="inlab"><b>我们已有的能力</b><span>领域知识 · 工程经验 · 判断</span></div>
+    <div class="outlab"><b>产出</b><span>同一个 AI，放大的幅度因人而异</span></div>
+  </div>
+  <div class="amp1" data-s="1">AI 放大的，是我们<em>已有的</em>专业能力。</div>
+  <div class="amp2" data-s="2">输入里的模糊和偏差，<span class="a">也会被一起放大</span>。</div>
+  <div class="bridge" data-s="3">所以第一件事，是<em>看清手上的任务</em>。</div>
+</section>
+
+<!-- ============ 二 · 08 ============ -->
+<section class="slide" id="s08" data-ch="3" data-no="09" data-steps="5" data-cue4="insight" data-cue5="insight" data-title="困惑的答案" data-time="3′">
+  <div class="chapcard"><div class="no">CHAPTER 2</div><div class="nm">任务分类<span class="sep">｜</span><span class="en">TASK CLASSIFICATION</span></div><div class="sub">意识先于方法</div><div class="ln"></div></div>
+  <div class="kicker">09 · Solving the Puzzle</div>
+  <div class="puzzle sm">
+    <div class="pz p1"><span class="lead">一会儿觉得它</span><b class="w1">聪明</b><span class="tail">得要死</span></div>
+    <div class="pz p2"><span class="lead">一会儿又觉得它</span><b class="w2">笨</b><span class="tail">得要死</span></div>
+  </div>
+
+  <div class="demo">
+    <div class="dpanel dl">
+      <div class="dh"><b class="wl">聪明</b><span class="mono">修 HANG · 能稳定复现</span></div>
+      <div class="hang">
+        <div class="hcase it" style="--t:.4s"><i>✓</i>稳定复现的用例</div>
+        <div class="hloop it" style="--t:1.6s"><span>改一版</span><em>→</em><span>跑一次</span><em>→</em><span>看结果</span></div>
+        <div class="hrow it r1" style="--t:3.2s"><span class="mono">第 1 次</span><b>Hang <i>✗</i></b></div>
+        <div class="hrow it r2" style="--t:5.2s"><span class="mono">第 2 次</span><b>Hang <i>✗</i></b></div>
+        <div class="hrow it r3" style="--t:7.2s"><span class="mono">第 3 次</span><b>通过 <i>✓</i></b></div>
+        <div class="hcap it" style="--t:9.4s">每一步都有反馈，AI 自己一步步往前走</div>
+      </div>
+    </div>
+    <div class="dpanel dr">
+      <div class="dh"><b class="wr">笨</b><span class="mono">INTRA · PRED PIXEL MISMATCH</span></div>
+      <div class="intra" id="intra08"></div>
+      <div class="chain">
+        <div class="cn n1 it" style="--t:7s"><span class="mono">输入 · edge reference pixel</span><b>edge 一致 <i class="ok">✓</i></b><em>AI 查了这一项</em></div>
+        <div class="cn n2 it" style="--t:11.4s"><span class="mono">输入 · pred mode</span><b>？</b><em>AI 没想到去比对</em></div>
+        <div class="cdn it" style="--t:2s">↓　pred pixel = f(edge, pred mode)</div>
+        <div class="cn n3 it" style="--t:2s"><span class="mono">输出 · pred pixel</span><b>mismatch <i>✗</i></b></div>
+      </div>
+      <div class="aib it" style="--t:8.6s"><span class="badge">AI</span>edge 一样，去查预测计算。</div>
+      <div class="stop it" style="--t:10.4s">↻ 一直盯着 pred pixel 查</div>
+    </div>
+  </div>
+  <div class="ans">这种情况，不是 AI <span class="jz">降智</span>了。</div>
+
+  <div class="persp">
+    <div class="same it" style="--t:.2s"><span class="mono">同一个 pred pixel mismatch</span></div>
+    <div class="pcol human">
+      <div class="who it" style="--t:.3s"><svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="14"/><path d="M12 72c0-17 12-28 28-28s28 11 28 28"/></svg><b>我</b><span class="mono">脑子里的</span></div>
+      <div class="bub">
+        <div class="chips"><span class="chip it" style="--t:.9s">代码</span><span class="chip it" style="--t:1.2s">日志</span><span class="chip it" style="--t:1.5s">mismatch 数据</span></div>
+        <div class="tc it" style="--t:2.4s"><b>结果不对，先查前提</b><span>前提不只是 edge，还有 pred mode</span><em>没写下来的经验</em></div>
+      </div>
+    </div>
+    <div class="link it" style="--t:3.8s"><i></i><b>✕</b><span>没写下来 → 进不了上下文</span></div>
+    <div class="pcol ai">
+      <div class="who it" style="--t:.3s"><svg viewBox="0 0 80 80"><rect x="14" y="24" width="52" height="40" rx="10"/><circle cx="30" cy="44" r="5"/><circle cx="50" cy="44" r="5"/><path d="M40 24V10M34 10h12"/></svg><b>AI</b><span class="mono">的上下文</span></div>
+      <div class="bub">
+        <div class="chips"><span class="chip it" style="--t:1.1s">代码</span><span class="chip it" style="--t:1.4s">日志</span><span class="chip it" style="--t:1.7s">mismatch 数据</span></div>
+        <div class="aiown">默认：前级是对的</div>
+        <div class="slot it" style="--t:4.8s"><b>？</b><span>没有这条经验</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ans2" data-s="4">差别在于：AI 需要的，<span class="a">在不在 AI 的上下文里。</span></div>
+  <div class="tacit" data-s="5"><p class="en">We can know more than we can tell.</p><p class="zh">我们知道的，比我们能说出来的多。</p><cite>—— Michael Polanyi · The Tacit Dimension · 1966</cite></div>
+</section>
+
+<!-- ============ 二 · 09 / 10 / 11 共用象限 ============ -->
+<section class="slide" id="s09" data-ch="3" data-no="10" data-steps="4" data-cue3="insight" data-title="任务的两个维度" data-time="3′30″">
+  <div class="kicker">10 · Two Dimensions of a Task</div>
+  <h2 class="title sm">任务的两个维度</h2>
+  <div class="quad">
+    <div class="ax x"><span>任务规模 →</span></div>
+    <div class="ax y" data-s="1"><span>可验证性 →</span></div>
+    <div class="qz q1" data-s="4">小 · 可验证</div><div class="qz q2" data-s="4">大 · 可验证</div><div class="qz q3" data-s="4">小 · 难验证</div><div class="qz q4" data-s="4">大 · 难验证</div>
+  </div>
+  <div class="defn" data-s="2"><span class="mono">可验证性 · Verifiability</span><b>AI 自己能不能知道<br>做对了没有？</b><small>有能复现的用例、参考输出、回归检查，<br>错了就会被发现。</small></div>
+  <div class="notsame" data-s="3"><div><span class="mono dim">明确</span><b>知道要什么</b></div><i>≠</i><div><span class="mono t">可验证</span><b>能检查做对没有</b></div>
+    <p>“帮我把这个 Hang 修掉”——目标很明确。<br>但如果没有能稳定复现的用例，修没修好，<span class="a">谁也说不准</span>。</p></div>
+</section>
+
+<section class="slide" id="s10" data-ch="3" data-no="11" data-steps="5" data-cue5="insight" data-title="四种工作方式" data-time="3′30″">
+  <div class="kicker">11 · Four Ways of Working</div>
+  <h2 class="title sm">四种工作方式</h2>
+  <div class="quad">
+    <div class="ax x"><span>任务规模 →</span></div><div class="ax y"><span>可验证性 →</span></div>
+    <div class="cell c1" data-s="1"><span class="qn mono">小 · 可验证</span><b>直接交给它，让它自己验证</b><div class="g g1"><i></i></div><small>不需要计划，过度工程化也是浪费</small><em class="eg">例：修一个能稳定复现的 Bug · 写一个有样例可对照的脚本</em></div>
+    <div class="cell c2" data-s="2"><span class="qn mono">大 · 可验证</span><b>分阶段推进，每段自动对照</b><div class="g g2"><i></i><i></i><i></i><i></i></div><small>可以放手长时间运行；必要时多个 Agent、多个模型分工</small><em class="eg">例：AV1 Encoder 的一致性开发阶段</em></div>
+    <div class="cell c3" data-s="3"><span class="qn mono">小 · 难验证</span><b>先补验证条件，人来把关</b><div class="g g3"><i></i><i></i><i></i></div><small>让 AI 先调研，补上用例、参考或检查</small><em class="eg">例：HEVC Multiview</em></div>
+    <div class="cell c4" data-s="4"><span class="qn mono">大 · 难验证</span><b>人与 AI 多轮讨论，人来决策</b><div class="g g4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>关键的取舍，留给人来判断</small><em class="eg">例：EMEI R1 架构设计</em></div>
+    <svg class="lift" data-s="5" viewBox="0 0 1100 680"><defs><marker id="la" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#69E2D4"/></marker></defs><path d="M820 336 L820 250" marker-end="url(#la)"/><path d="M640 336 C560 300 440 270 330 250" marker-end="url(#la)"/></svg>
+    <div class="liftlab" data-s="5">决策之后，拆成可验证的任务，<br>交给上面两格去执行、加速</div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-ch="3" data-no="12" data-steps="5" data-cue1="good" data-cue2="good" data-cue3="good" data-cue4="good" data-cue5="insight" data-title="这是哪一类任务？" data-time="2′30″">
+  <div class="kicker">12 · Which Kind Is It?</div>
+  <h2 class="title sm">这是哪一类任务？</h2>
+  <div class="quad dimq">
+    <div class="ax x"><span>任务规模 →</span></div><div class="ax y"><span>可验证性 →</span></div>
+    <div class="qz q1">小 · 可验证</div><div class="qz q2">大 · 可验证</div><div class="qz q3">小 · 难验证</div><div class="qz q4">大 · 难验证</div>
+    <svg class="mv11" data-s="5" viewBox="0 0 1100 680"><defs><marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFC46B"/></marker></defs><path d="M250 400 L250 200" marker-end="url(#ma)"/><path d="M800 400 C790 320 780 260 770 200" marker-end="url(#ma)"/></svg>
+  </div>
+  <div class="timer11"><svg class="ring11" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b class="cd">10</b><span>心里先放一放</span></div>
+  <div class="tk k1">查一个 API 的用法</div>
+  <div class="tk k2">修一个还不能稳定复现的 Hang</div>
+  <div class="tk k3">让一整套回归用例全部通过</div>
+  <div class="tk k4">评估一次架构优化值不值得做</div>
+  <div class="moves" data-s="5">任务的位置会移动。<br><span>Hang 能稳定复现了，就往上走；<br>架构评估由人决策后，拆成可验证的任务。</span></div>
+</section>
+
+<!-- ============ 二 · 12 ============ -->
+<section class="slide" id="s12" data-ch="3" data-no="13" data-steps="2" data-cue1="insight" data-cue2="insight" data-title="意识先于方法" data-time="2′">
+  <div class="kicker">13 · 意识先于方法 · Awareness Before Method</div>
+  <div class="dual">
+    <p>简单任务，<span class="k1">不必</span>过度工程化。</p>
+    <p>复杂任务，<span class="k2">不能</span>只靠一句 Prompt。</p>
+  </div>
+  <div class="aware" data-s="1">意识，先于方法。</div>
+  <div class="push" data-s="2">更进一步：<em>把任务往上推</em>，创造它能自己解决问题的条件。</div>
+</section>
+
+<!-- ============ 三 · 13 ============ -->
+<section class="slide" id="s13a" data-ch="4" data-no="14" data-steps="3" data-cue2="bad" data-title="一笔看不见的账" data-time="2′">
+  <div class="chapcard"><div class="no">CHAPTER 3</div><div class="nm">成本意识<span class="sep">｜</span><span class="en">COST AWARENESS</span></div><div class="sub">让每一笔 Token，都变成产出</div><div class="ln"></div></div>
+  <div class="kicker">14 · The Invisible Bill</div>
+  <h2 class="title sm">一笔看不见的账</h2>
+  <div class="bill">
+    <div class="b1" data-s="1"><span class="mono dim">我们部门 · 约 60 人</span><b>上月模型实际使用额</b></div>
+    <div class="b2" data-s="1"><span class="num">约 10</span><span class="u">万元</span></div>
+    <div class="b3" data-s="1"><span class="mono dim">部门给每个人的</span><b>额定预算 1,200 元/月</b></div>
+  </div>
+  <div class="who13" data-s="2">是 MM BU 在付账，用的人看不到账单。<br><span class="a">看不见的成本，最容易被浪费。</span></div>
+  <div class="goal13" data-s="3">目标不是少用，而是让<em>每一元钱</em>，更多地变成智力产出。</div>
+</section>
+
+<section class="slide" id="s13" data-ch="4" data-no="15" data-steps="6" data-title="几种常见的浪费" data-time="2′">
+    <div class="kicker">15 · Common Ways We Waste</div>
+  <h2 class="title sm">几种常见的浪费</h2>
+  <div class="anti">
+    <div class="ac" data-s="1"><span class="no mono">01</span><b>说一句，走一步</b>
+      <div class="pp"><i class="u">看一下</i><i class="m">…</i><i class="u">再加个 Log</i><i class="m">…</i><i class="u">继续</i><i class="m">…</i><i class="u">继续</i></div>
+      <small>每一步都等我，判断却早就能说清</small></div>
+    <div class="ac" data-s="2"><span class="no mono">02</span><b>一个窗口，聊所有问题</b>
+      <div class="mix"><i>Hang</i><i>编译告警</i><i>脚本</i><i>日志</i><i>又一个 Bug</i><i>周报</i></div>
+      <small>无关的历史，一起被反复读取</small></div>
+    <div class="ac" data-s="3"><span class="no mono">03</span><b>许愿式的模糊提示</b>
+      <div class="wish"><span>“帮我优化一下”</span><svg viewBox="0 0 300 90"><g class="rays"><path d="M150 45 L20 10"/><path d="M150 45 L10 50"/><path d="M150 45 L30 85"/><path d="M150 45 L280 8"/><path d="M150 45 L290 48"/><path d="M150 45 L270 86"/><path d="M150 45 L90 2"/><path d="M150 45 L210 88"/></g></svg></div>
+      <small>目标不清，AI 只好扩大搜索范围</small></div>
+    <div class="ac" data-s="4"><span class="no mono">04</span><b>所有事，都用贵的模型</b>
+      <div class="tiers4"><i class="on"><b>旗舰</b>查日志</i><i class="on"><b>旗舰</b>改格式</i><i class="on"><b>旗舰</b>跨模块根因</i></div>
+      <small>只有最后一件，真的需要它</small></div>
+    <div class="ac" data-s="5"><span class="no mono">05</span><b>什么事，都交给 AI</b>
+      <div class="grep"><code>$ grep -n "hang" *.log</code><span>0.1 秒 · 0 Token</span><code class="ai">› 帮我找找日志里的 hang</code><span>几十秒 · 几万 Token</span></div>
+      <small>脚本、grep 一下就能做完的事</small></div>
+  </div>
+  <div class="foot2 me" data-s="6">这几种，我自己都踩过。</div>
+</section>
+
+<!-- ============ 三 · 14 ============ -->
+<section class="slide" id="s14" data-ch="4" data-no="16" data-steps="3" data-cue2="bad" data-cue3="insight" data-title="上下文里有什么" data-time="2′30″">
+  <div class="kicker">16 · What’s in the Context</div>
+  <h2 class="title sm">上下文里有什么</h2>
+  <div class="ask15"><span class="mono dim">我在 Agent 里输入</span><b>继续</b><span class="q">模型收到的，只是这两个字吗？</span></div>
+  <div class="win">
+    <div class="wlbl mono"><span>本次交给模型的有效输入</span><span class="lim">上下文窗口上限（如 1M tokens）→</span></div>
+    <div class="frame">
+      <div class="sg sys"><b>系统与 Agent 指令</b><small>System Prompt · 工具描述</small></div>
+      <div class="sg prj"><b>项目知识与记忆</b><small>AGENTS.md · 规则 · 检索</small></div>
+      <div class="sg his"><b>对话与任务历史</b><small>之前的消息 · AI 回复 · 任务状态</small></div>
+      <div class="sg tool"><b>工具调用与结果</b><small>读过的代码 · 编译 · 测试 · 日志</small></div>
+      <div class="sg inp"><b>继续</b></div>
+      <div class="sg out"><b>本轮生成空间</b></div>
+    </div>
+    <div class="err15 mono">ERROR · context length exceeded</div>
+  </div>
+  <div class="grow" data-s="2"><span>推理变得不准</span><span>成本越来越高</span><span>最后直接报错</span><em>每读一次文件、跑一次测试、聊一轮，都可能加进来</em></div>
+  <div class="fix15" data-s="3"><b>一个问题，一个会话。</b>换会话时，带上关键事实。<small>目标不是让它知道得尽可能多，而是在恰当的时候，知道恰当的信息。</small></div>
+  <div class="note15 mono">长度仅为示意 · 窗口大不等于每次都要装满 · Agent 也可能筛选、压缩历史</div>
+</section>
+
+<!-- ============ 三 · 15 ============ -->
+<section class="slide" id="s15" data-ch="4" data-no="17" data-steps="3" data-cue2="good" data-cue3="insight" data-title="上下文、缓存与费用" data-time="2′30″">
+  <div class="kicker">17 · Context, Cache and Cost</div>
+  <h2 class="title sm">同样说一次“继续”，成本可能完全不同</h2>
+  <div class="tokfact"><b>Token</b>是模型读写文本的基本单位，也是计价单位。<span class="dim">中文里，1 个 token 大约是 1.5～2 个汉字。</span></div>
+  <div class="rows">
+    <div class="rw r1"><span class="rl">第一次请求</span><div class="bar"><i class="nm" style="--k:80">普通输入 80k</i></div><b class="cost">80</b></div>
+    <div class="rw r2" data-s="1"><span class="rl">下一次 · 未命中</span><div class="bar"><i class="nm" style="--k:80">普通输入 80k</i><i class="nw" style="--k:20">新增 20k</i></div><b class="cost">100</b></div>
+    <div class="rw r3" data-s="2"><span class="rl">下一次 · 命中</span><div class="bar"><i class="ch" style="--k:80">缓存命中 80k</i><i class="nw" style="--k:20">新增 20k</i></div><b class="cost hit">28<small>−72%</small></b></div>
+  </div>
+  <div class="same" data-s="3"><b>缓存命中 ≠ 上下文变短。</b>这 100k 一个都没少，照样占着窗口；无关的历史，也不会因为便宜了就变得有用。</div>
+  <div class="assume mono">假设价格，仅计输入费用：普通输入 1 / k token，缓存命中 0.1 / k token · 另有输出费用 · 实际规则因服务而异</div>
+</section>
+
+<!-- ============ 三 · 16 ============ -->
+<section class="slide" id="s16" data-ch="4" data-no="18" data-steps="2" data-title="模型的成本与效用" data-time="2′">
+  <div class="kicker">18 · Cost vs. Capability</div>
+  <h2 class="title sm">模型的成本与效用</h2>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="mnote" data-s="1"></div>
+  <div class="legend16"><span><i class="c"></i>圆的位置：横轴 单任务估算费用，纵轴 编码评测得分</span><span><i class="s"></i>圆的大小：输出速度</span><span class="mono">¥1.26 = 一个假设任务的费用 · 28.4% = 评测通过率</span></div>
+  <div class="foot2" data-s="2">难的事，交给强一点的模型；批量的事，交给便宜的模型。<span class="dim">在恰当的地方切换。</span></div>
+</section>
+
+<!-- ============ 三 · 17 ============ -->
+<!-- ============ 三 · 18 回看困惑 ============ -->
+<section class="slide" id="s16b" data-ch="4" data-no="19" data-steps="5" data-cue2="insight" data-cue5="insight" data-title="回看最初的困惑" data-time="2′30″">
+  <div class="kicker">19 · The Puzzle, Revisited</div>
+  <h2 class="title sm">回看最初的困惑：四种原因</h2>
+  <div class="sub18">同一个 AI，被放在了不同的工作条件里。</div>
+  <div class="why4">
+    <div class="wc" data-s="1"><span class="mono">01</span><b>能力边界</b><p>信息给足了，它仍然做不到</p><small>换模型或工具 · 调整分工 · 由人把关</small><em class="mono">见第 18 页</em></div>
+    <div class="wc key" data-s="2"><span class="mono">02 · 最容易被忽略</span><b>信息缺口</b><p>需要的不在上下文里：目标、前提、没说出来的经验</p><small>写下来 · 先让它说出它的前提</small><em class="mono">见第 09、16、22 页</em></div>
+    <div class="wc" data-s="3"><span class="mono">03</span><b>反馈缺失</b><p>做错了，没有机制能发现</p><small>补上独立、可信的检查 · 分阶段</small><em class="mono">见第 10 页</em></div>
+    <div class="wc" data-s="4"><span class="mono">04</span><b>方式错配</b><p>大任务一句话交出去，小事过度工程化</p><small>先认出是哪一类任务</small><em class="mono">见第 11–13 页</em></div>
+  </div>
+  <div class="ask18" data-s="5">回想开头你心里的那件事：它属于哪一种？<span>另外，“神奇”的感觉不等于做对了，以验收结果为准。</span></div>
+</section>
+
+<section class="slide" id="s17" data-ch="4" data-no="20" data-steps="3" data-cue3="insight" data-title="开工前三问" data-time="2′">
+  <div class="kicker">20 · Three Questions Before You Start</div>
+  <h2 class="title sm">开工前三问</h2>
+  <div class="three-q">
+    <div class="tq" data-s="1"><span class="mono">01 · 第二章</span><b>这是哪一类任务？</b></div>
+    <div class="tq" data-s="2"><span class="mono">02 · 第二、三章</span><b>AI 需要知道什么？</b></div>
+    <div class="tq" data-s="3"><span class="mono">03 · 第二章</span><b>AI 怎样知道<br>自己做对了？</b></div>
+  </div>
+  <div class="mine">当年那几本书留给我的，是几句追问；这三句，是我现在的习惯，供参考。</div>
+</section>
+
+<!-- ============ 四 · 18 ============ -->
+<section class="slide" id="s18" data-ch="5" data-no="21" data-steps="2" data-title="换了动力，没换布局" data-time="2′30″">
+  <div class="chapcard"><div class="no">CHAPTER 4</div><div class="nm">AI 原生<span class="sep">｜</span><span class="en">AI-NATIVE</span></div><div class="sub">换了动力，也要重新布局</div><div class="ln"></div></div>
+  <div class="vwrap" data-play="1"><video src="先导片/B_天轴.mp4" preload="auto" playsinline></video></div>
+  <div class="kicker">21 · New Power, Old Layout</div>
+  <h2 class="title sm">换了动力，没换布局</h2>
+  <div class="tri">
+    <div class="tc"><span class="mono dim">之前</span><b>一台动力源</b><small>天轴与皮带带动整个车间</small></div><span class="ar">→</span>
+    <div class="tc a"><span class="mono a">换上电动机</span><b>只换了动力源</b><small>天轴、皮带、布局原封不动，潜力被锁住几十年</small></div><span class="ar">→</span>
+    <div class="tc t"><span class="mono t">重新设计</span><b>每台机器一台电机</b><small>厂房按工序重新布局，生产率才真正跃升</small></div>
+  </div>
+  <div class="src18 mono">Paul A. David, The Dynamo and the Computer, 1990 · Warren Devine, From Shafts to Wires, 1983</div>
+</section>
+
+<!-- ============ 四 · 19 ============ -->
+<section class="slide" id="s19" data-ch="5" data-no="22" data-steps="4" data-title="我们的天轴" data-time="3′30″">
+  <div class="kicker">22 · Our Line Shaft</div>
+  <h2 class="title sm">我们的天轴</h2>
+  <div class="relay">
+    <div class="nd"><b>FPGA 测试失败</b></div><span class="w">⧗</span>
+    <div class="nd"><b>整理报告</b></div><span class="w">⧗</span>
+    <div class="nd"><b>交给 Model 排查</b></div><span class="w">⧗</span>
+    <div class="nd"><b>复测</b></div>
+  </div>
+  <div class="heads" data-s="1"><div class="hd"><i></i>经验留在个人脑子里</div><div class="hd"><i></i>换一个人，再踩一遍</div><div class="hd"><i></i>换成 AI，它就显得笨</div></div>
+  <div class="mineaxle" data-s="2">我们的工作方式里，也有一根天轴。</div>
+  <div class="trying" data-s="3">我正在试一件小事：<em>把能说出来的，先写下来。</em><small>FPGA 怎么连、怎么调 · 架构知识蒸馏 · 每纠正它一次方向，补一行</small></div>
+  <div class="together" data-s="4">协作层面：一环变快了，整体就变快了吗？<em>很想和大家一起想。</em></div>
+</section>
+
+<!-- ============ 五 · 20 ============ -->
+<section class="slide" id="s20" data-ch="6" data-no="23" data-steps="3" data-cue2="insight" data-title="单价在降，总量在涨" data-time="2′30″">
+  <div class="chapcard"><div class="no">CHAPTER 5</div><div class="nm">展望<span class="sep">｜</span><span class="en">LOOKING AHEAD</span></div><div class="sub">智能更便宜，AI 开始改进 AI</div><div class="ln"></div></div>
+  <div class="kicker">23 · Cheaper Per Unit, More in Total</div>
+  <h2 class="title sm">智能在变便宜，用得也更多</h2>
+  <div class="costchart" id="costchart"></div>
+  <div class="ucard" id="ucard" data-s="2"></div>
+  <div class="foot2 cfoot" data-s="3"></div>
+</section>
+
+<!-- ============ 五 · 21 ============ -->
+<section class="slide" id="s21" data-ch="6" data-no="24" data-steps="3" data-cue1="insight" data-title="当 AI 开始改进 AI" data-time="2′30″">
+  <div class="kicker">24 · When AI Improves AI · Recursive Self-Improvement</div>
+  <h2 class="title sm">当 AI 开始改进 AI</h2>
+  <svg class="rsiv" viewBox="0 0 700 760">
+    <defs>
+      <marker id="ra" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#69E2D4"/></marker>
+      <marker id="rb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFC46B"/></marker>
+    </defs>
+    <g class="ext">
+      <rect class="nd ag" x="40" y="40" width="260" height="96" rx="14"/><text class="nt" x="170" y="97">Coding Agent</text>
+      <g class="repo"><rect class="nd" x="400" y="40" width="260" height="96" rx="14"/><text class="nt" x="530" y="86">工程代码</text><text class="ns" x="530" y="114">Project Repo</text></g>
+      <path class="fl" d="M304 88 L392 88" marker-end="url(#ra)"/>
+    </g>
+    <g class="self" data-s="1">
+      <path class="fl" d="M300 118 C380 150 380 250 308 262" marker-end="url(#ra)"/>
+      <rect class="nd sf" x="40" y="206" width="260" height="112" rx="14"/><text class="nt" x="170" y="250">Agent 自己的代码</text><text class="ns sm" x="170" y="284">工具 · 上下文 · 工作流</text>
+      <text class="cap" x="400" y="252">改进的对象，</text><text class="cap" x="400" y="290">变成了它自己</text>
+    </g>
+    <g class="loop" data-s="2">
+      <path class="lk" d="M170 318 C170 350 250 360 300 372"/>
+      <path class="ring" d="M350 375 A130 130 0 1 1 349.9 375"/>
+      <path class="arc" d="M440 410 A130 130 0 0 1 478 470" marker-end="url(#ra)"/>
+      <path class="arc" d="M462 570 A130 130 0 0 1 400 622" marker-end="url(#ra)"/>
+      <path class="arc" d="M262 600 A130 130 0 0 1 222 545" marker-end="url(#ra)"/>
+      <path class="arc" d="M236 440 A130 130 0 0 1 290 390" marker-end="url(#ra)"/>
+      <g class="pn"><rect x="275" y="352" width="150" height="46" rx="23"/><text x="350" y="382">提出改写</text></g>
+      <g class="pn"><rect x="405" y="482" width="150" height="46" rx="23"/><text x="480" y="512">编码评测</text></g>
+      <g class="pn"><rect x="275" y="612" width="150" height="46" rx="23"/><text x="350" y="642">记录得分</text></g>
+      <g class="pn"><rect x="135" y="482" width="150" height="46" rx="23"/><text x="210" y="512">选下一轮起点</text></g>
+      <text class="ctr" x="350" y="500">版本档案</text><text class="ctr2" x="350" y="530">有好有坏</text>
+      <path class="fail" d="M555 490 L620 440"/><text class="failt" x="628" y="436">✕ 淘汰</text>
+    </g>
+    <g class="bound" data-s="3">
+      <path class="dash" d="M520 530 C590 580 600 620 600 660" marker-end="url(#rb)"/>
+      <rect class="nd nx" x="490" y="668" width="200" height="56" rx="12"/><text class="nq" x="590" y="703">下一代基础模型？</text>
+      <text class="nl" x="590" y="748">尚待验证</text>
+    </g>
+  </svg>
+  <div class="rsi">
+    <div class="rc def" data-s="1"><span class="mono t">递归自我改进 · RSI · 三个层次</span>
+      <ol><li><b>AI 辅助 AI 研发</b><span>已有工程案例</span></li><li><b>有界的自我改进（Agent 层）</b><span>已有实验</span></li><li><b class="a">自持、持续加速</b><span class="a">尚无定论</span></li></ol></div>
+    <div class="rc dgm" data-s="2"><span class="mono t">Darwin Gödel Machine · Sakana AI 等 · 2025</span>
+      <p>Agent 改写自己的代码，由编码评测决定去留</p>
+      <div class="bars"><div class="br"><span>初始版本</span><i style="--w:20%"></i><em>20.0%</em></div><div class="br hi"><span>最佳版本</span><i style="--w:50%"></i><em>50.0%</em></div></div>
+      <small>SWE-bench Verified · 80 次迭代 · 基础模型不变，改进的是编辑工具、上下文管理与工作流。特定实验结果，不是行业增长曲线。</small></div>
+    <div class="rc bd" data-s="3"><span class="mono t">边界</span>
+      <p>已经出现：<b>有界的反馈循环</b></p>
+      <small>AI 也在优化研发基础设施，如 AlphaEvolve：Gemini 训练内核提速 23%，整体训练时间减少 1%。<br>尚无定论：AI 独立设计下一代模型，或持续加速。</small></div>
+  </div>
+</section>
+
+<!-- ============ 五 · 22 ============ -->
+<section class="slide" id="s22" data-ch="6" data-no="25" data-steps="2" data-cue1="insight" data-cue2="insight" data-title="善假于物" data-time="2′30″">
+  <div class="kicker">25 · Standing on Tools</div>
+  <h2 class="title sm">善假于物</h2>
+  <div class="xunzi">
+    <p class="ln4" style="--d:.4s"><span>登高而招</span><i>，</i><span>臂非加长也</span><i>，</i><span>而见者远</span><i>；</i></p>
+    <p class="ln4" style="--d:2s"><span>顺风而呼</span><i>，</i><span>声非加疾也</span><i>，</i><span>而闻者彰</span><i>。</i></p>
+    <p class="ln4" style="--d:3.6s"><span>假舆马者</span><i>，</i><span>非利足也</span><i>，</i><span>而致千里</span><i>；</i></p>
+    <p class="ln4" style="--d:5.2s"><span>假舟楫者</span><i>，</i><span>非能水也</span><i>，</i><span>而绝江河</span><i>。</i></p>
+    <p class="jz" style="--d:7.2s">君子生非异也，<b>善假于物</b>也。</p>
+    <cite style="--d:8.8s">——《荀子 · 劝学》</cite>
+  </div>
+  <div class="today" data-s="1">今天的舆马与舟楫，叫 <em>AI</em>。<span>不必追每一个新工具；判断、验证与知识，越早积累越受益。</span></div>
+  <div class="begin" data-s="2">转变思维，从下一个任务开始。</div>
+</section>
+
+<!-- ============ 尾声 · 23 ============ -->
+<section class="slide" id="s23" data-ch="7" data-no="26" data-steps="3" data-cue1="light" data-cue2="light" data-cue3="insight" data-title="一群人走得更远" data-time="3′">
+  <canvas class="torch abs" width="1920" height="1080"></canvas>
+  <div class="kicker k23">尾声｜Epilogue · 共同照亮 · Lighting the Way Together</div>
+  <div class="t2">一个人可以走得很快，<br>但一群人可以走得更远。</div>
+  <div class="t0" data-s="1">一个人的认知，像一支手电筒，<span>只能照亮一小块。</span></div>
+  <div class="t1" data-s="2">当一群人的认知，汇聚在一起，<br><em>就能一起照亮一片。</em></div>
+  <div class="invite" data-s="3">
+    <div class="kicker">下一束光 · The Next Light</div>
+    <div class="next">《AI Coding 通识》</div>
+    <div class="who">也许，由你来讲。<span class="dim">一个 5 分钟的小例子，也很好。</span></div>
+  </div>
+</section>
+
+<!-- ============ 尾声 · 24 ============ -->
+<section class="slide" id="s24" data-ch="7" data-no="27" data-chrome="off" data-steps="0" data-title="我们都置身其中" data-time="1′">
+  <canvas class="sig abs" width="1920" height="1080"></canvas>
+  <div class="fin"><b>我们都置身其中</b><small class="mono">AI Coding 再实践与再思考 · River · 谢谢</small></div>
+</section>
+
+<!-- ============ 片尾彩蛋 · 冬至（不编号，不计入 27 页） ============ -->
+<section class="slide" id="s25" data-chrome="off" data-steps="1" data-cue1="light" data-title="片尾彩蛋 · 冬至" data-time="交流后">
+  <canvas class="ink abs" width="1920" height="1080"></canvas>
+  <div class="solstice">
+    <h2>冬至</h2>
+    <p class="l1" data-s="1">天时人事日相催，</p>
+    <p class="l2" data-s="1">冬至阳生春又来。</p>
+    <cite data-s="1">唐 · 杜甫《小至》</cite>
+  </div>
+  <div class="date">2026.12.22</div>
+</section>
+
+</div></div>
+<script>
+window.DECK_CHAPTERS = ['序章｜PROLOGUE', '范式转移｜PARADIGM SHIFT', '任务分类｜TASK CLASSIFICATION', '成本意识｜COST AWARENESS', 'AI 原生｜AI-NATIVE', '展望｜LOOKING AHEAD', '尾声｜EPILOGUE'];
+window.DECK_CHAPTER_MARKS = ['', '序', '一', '二', '三', '四', '五', '终'];
+</script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/slides.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

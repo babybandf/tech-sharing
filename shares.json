@@ -1,0 +1,47 @@
+[
+  {
+    "title": "AI Coding 再实践与再思考",
+    "date": "2026-12-22",
+    "category": "AI Coding",
+    "tags": [
+      "Agent",
+      "范式转移",
+      "人机协作",
+      "AI 编程"
+    ],
+    "description": "从第一次实践出发，重新审视任务、协作方式与生产力。以电气化的历史为镜，思考 AI Coding 带来的范式转移。",
+    "cover": "assets/ai2-cover.jpg",
+    "href": "shares/agent-ai-02/"
+  },
+  {
+    "title": "Agent AI · 从能力到成果",
+    "date": "2026-09-11",
+    "category": "AI Coding",
+    "tags": [
+      "Agent",
+      "Harness",
+      "工程实践",
+      "AI 编程"
+    ],
+    "description": "通过真实的技术项目与协作过程，回顾 Agent AI 如何把模型能力转化为工程成果。",
+    "cover": "assets/ai1-cover.png",
+    "href": "shares/agent-ai-01/"
+  },
+  {
+    "title": "PNG Overview · 从字节到像素",
+    "date": "2026-08-26",
+    "category": "图像编码",
+    "tags": [
+      "PNG",
+      "Chunk",
+      "IDAT",
+      "DEFLATE",
+      "LZ77",
+      "Huffman",
+      "压缩算法"
+    ],
+    "description": "一份交互式 PNG 解码讲义，从文件结构、扫描线滤波到 zlib/DEFLATE，追踪字节如何重建为像素。",
+    "cover": "assets/png-cover.png",
+    "href": "shares/png-overview/"
+  }
+]
