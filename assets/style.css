@@ -23,7 +23,7 @@ main,footer{max-width:1140px;margin:auto;padding-inline:36px}
 
 /* hero */
 .intro{position:relative;padding:92px 0 0}
-.flow{position:absolute;z-index:-1;top:-64px;left:50%;width:100vw;height:calc(100% + 64px);transform:translateX(-50%);-webkit-mask-image:radial-gradient(72% 82% at 76% 42%,#000 22%,transparent 100%);mask-image:radial-gradient(72% 82% at 76% 42%,#000 22%,transparent 100%)}
+.flow{position:absolute;z-index:-1;top:-64px;left:50%;width:100vw;height:calc(100% + 64px);transform:translateX(-50%);-webkit-mask-image:radial-gradient(72% 82% at 76% 42%,#000 48%,transparent 100%);mask-image:radial-gradient(72% 82% at 76% 42%,#000 48%,transparent 100%)}
 .intro>:not(.flow,.title),.intro h1{animation:rise .9s var(--ease) backwards}
 .intro h1{animation-delay:.08s}
 .intro>.intro-copy{animation-delay:.16s}
